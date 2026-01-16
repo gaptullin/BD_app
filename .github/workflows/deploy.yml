@@ -1,0 +1,21 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Check data file exists
+        run: |
+          if [ ! -f "data/processed/influenza_data.parquet" ]; then
+            echo "Data file not found. Creating test data..."
+            python setup_data.py
+          fi
+          echo "Data file ready for deployment"

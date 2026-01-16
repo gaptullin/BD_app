@@ -1,0 +1,19 @@
+requests
+beautifulsoup4
+lxml
+pdfplumber
+pandas
+streamlit
+plotly
+
+fastapi
+uvicorn
+pyarrow
+altair
+pydantic
+
+
+# Optional / advanced (not required for minimal prototype)
+# tabula-py
+# camelot-py
+# pyspark
